@@ -1,0 +1,9 @@
+# Python cache and detection output
+__pycache__/
+*.pyc
+yolov5/runs/
+
+# Virtual environments and local settings
+.venv/
+venv/
+.env
