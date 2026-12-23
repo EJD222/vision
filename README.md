@@ -1,5 +1,11 @@
 # VISION 👀
 
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
+![YOLOv5](https://img.shields.io/badge/YOLOv5-111F68?logo=yolo&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?logo=opencv&logoColor=white)
+
 **Visually Intelligent System for Identifying Objects in Nature** is a web app that detects multiple objects in images, videos and a live camera feed, using YOLOv5 and Streamlit.
 
 Final project for CCS40 (BSIT, Year 2) at Angeles University Foundation, by Daguio, Diaz and Tabual.
@@ -36,13 +42,13 @@ python -m venv .venv
 # macOS or Linux
 source .venv/bin/activate
 
-pip install -r yolov5/requirements.txt streamlit "torch<2.6" "torchvision<0.21" "numpy<2"
+pip install -r yolov5/requirements.txt streamlit "numpy<2"
 streamlit run yolov5/vision.py
 ```
 
 Run the last command from the repository root, because the app loads `data/` and `weights/` from there.
 
-The version limits are there because this 2023 code predates PyTorch 2.6 and NumPy 2.
+This 2023 code predates PyTorch 2.6 and NumPy 2. `yolov5/requirements.txt` limits PyTorch and `setuptools`, and the command above limits NumPy.
 
 ## Project structure
 
