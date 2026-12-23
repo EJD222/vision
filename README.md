@@ -1,10 +1,59 @@
-# VISION 👀 
-VISION stands for "Visually Intelligent System for Identifying Objects in Nature". It is a Multiple Object Detection Web Application powered by Python, Streamlit, and YOLOv5.  
+# VISION 👀
 
-This project served as a final requirement for the CCS40 course (BSIT, Year 2) at Angeles University Foundation.
+**Visually Intelligent System for Identifying Objects in Nature** is a web app that detects multiple objects in images, videos and a live camera feed, using YOLOv5 and Streamlit.
 
-# Access 🖥️
-- View the live project here: [https://vision-web.streamlit.app]
+Final project for CCS40 (BSIT, Year 2) at Angeles University Foundation, by Daguio, Diaz and Tabual.
 
-# Installation ⌨️
-- To set up this project go here: [https://github.com/EJD222/vision-app]
+**Live demo:** https://vision-web.streamlit.app
+
+## Features
+
+- Detection on uploaded images and videos, with samples included
+- Live detection from a webcam or a second camera (when run locally)
+- Filter by any of the 80 COCO object classes
+- Adjustable minimum confidence score
+- Annotated results saved with text labels
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Language | Python 3.9 |
+| Web app | Streamlit |
+| Object detection | [Ultralytics YOLOv5](https://github.com/ultralytics/yolov5) with the pretrained `yolov5s` model (COCO) |
+| Deep learning | PyTorch, torchvision |
+| Image and video processing | OpenCV, Pillow |
+
+## Getting started
+
+```bash
+git clone https://github.com/EJD222/vision.git
+cd vision
+
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS or Linux
+source .venv/bin/activate
+
+pip install -r yolov5/requirements.txt streamlit "torch<2.6" "torchvision<0.21" "numpy<2"
+streamlit run yolov5/vision.py
+```
+
+Run the last command from the repository root, because the app loads `data/` and `weights/` from there.
+
+The version limits are there because this 2023 code predates PyTorch 2.6 and NumPy 2.
+
+## Project structure
+
+```
+vision/
+├── data/        sample images and video
+├── weights/     pretrained yolov5s model
+└── yolov5/      YOLOv5 source
+    └── vision.py    the Streamlit app
+```
+
+## Credits
+
+The `yolov5/` folder is [Ultralytics YOLOv5](https://github.com/ultralytics/yolov5), distributed under the license in [`yolov5/LICENSE`](yolov5/LICENSE). The app in `yolov5/vision.py` is our own work on top of it.
